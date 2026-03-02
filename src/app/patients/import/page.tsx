@@ -53,6 +53,15 @@ export default function ImportPatientsPage() {
 
       let successCount = 0;
       const errors: string[] = [];
+      
+      // Pre-load all existing patients once (instead of loading for each row)
+      const existingPatients = patientDb.getAll() as Patient[];
+      const existingRegNumbers = new Set(
+        existingPatients.map((p: Patient) => p.registrationNumber.toLowerCase())
+      );
+      
+      // Batch patients to import
+      const patientsToImport: any[] = [];
 
       for (let i = 1; i < lines.length; i++) {
         const line = lines[i].trim();
@@ -88,11 +97,8 @@ export default function ImportPatientsPage() {
           continue;
         }
 
-        // Check for duplicate by registration number only (same family can have same mobile)
-        const existingPatients = patientDb.getAll() as Patient[];
-        const duplicateRegNumber = regNo ? existingPatients.some(
-          (p: Patient) => p.registrationNumber.toLowerCase() === regNo.toLowerCase()
-        ) : false;
+        // Check for duplicate by registration number using pre-loaded set
+        const duplicateRegNumber = regNo ? existingRegNumbers.has(regNo.toLowerCase()) : false;
         
         if (duplicateRegNumber && regNo) {
           errors.push(`Row ${i + 1}: Registration number '${regNo}' already exists`);
@@ -105,16 +111,18 @@ export default function ImportPatientsPage() {
           if (!registrationNumber) {
             // Get current settings and generate
             const settings = db.getRegNumberSettings(); 
-            const currentPatients = patientDb.getAll() as Patient[];
-            const maxReg = currentPatients.reduce((max: number, p: Patient) => {
+            const maxReg = existingPatients.reduce((max: number, p: Patient) => {
               const num = parseInt(p.registrationNumber?.replace(/[^0-9]/g, "") || "0");
               return num > max ? num : max;
             }, 0);
-            const nextNum = Math.max(maxReg + 1, settings.startingNumber);
+            const nextNum = Math.max(maxReg + 1 + successCount, settings.startingNumber);
             registrationNumber = `${settings.prefix}${nextNum.toString().padStart(settings.padding, "0")}`;
           }
+          
+          // Add to set to prevent duplicates within the same import
+          existingRegNumbers.add(registrationNumber.toLowerCase());
 
-          patientDb.create({
+          patientsToImport.push({
             registrationNumber,
             firstName,
             lastName,
@@ -146,11 +154,20 @@ export default function ImportPatientsPage() {
             medicalHistory: [],
             allergies: [],
             createdBy: "import",
-          } as unknown as Parameters<typeof patientDb.create>[0]);
+          });
 
+        } catch (err) {
+          errors.push(`Row ${i + 1}: Failed to prepare patient - ${err}`);
+        }
+      }
+      
+      // Batch import all patients at once
+      for (const patient of patientsToImport) {
+        try {
+          patientDb.create(patient as unknown as Parameters<typeof patientDb.create>[0]);
           successCount++;
         } catch (err) {
-          errors.push(`Row ${i + 1}: Failed to create patient - ${err}`);
+          errors.push(`Failed to create patient ${patient.fullName} - ${err}`);
         }
       }
 

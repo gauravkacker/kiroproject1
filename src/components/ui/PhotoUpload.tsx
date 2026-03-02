@@ -13,7 +13,6 @@ interface PhotoUploadProps {
 export function PhotoUpload({ currentPhotoUrl, onPhotoUploaded, patientName }: PhotoUploadProps) {
   const [isUploading, setIsUploading] = useState(false);
   const [showCamera, setShowCamera] = useState(false);
-  const [preview, setPreview] = useState<string | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -23,10 +22,7 @@ export function PhotoUpload({ currentPhotoUrl, onPhotoUploaded, patientName }: P
     const file = e.target.files?.[0];
     if (!file) return;
 
-    // Create preview
     const objectUrl = URL.createObjectURL(file);
-    setPreview(objectUrl);
-
     await uploadPhoto(objectUrl);
   };
 
@@ -57,7 +53,6 @@ export function PhotoUpload({ currentPhotoUrl, onPhotoUploaded, patientName }: P
         ctx.drawImage(video, 0, 0);
         const photoUrl = canvas.toDataURL("image/jpeg", 0.8);
         stopCamera();
-        setPreview(photoUrl);
         uploadPhoto(photoUrl);
       }
     }
@@ -77,10 +72,8 @@ export function PhotoUpload({ currentPhotoUrl, onPhotoUploaded, patientName }: P
   const uploadPhoto = async (photoUrl: string) => {
     setIsUploading(true);
     try {
-      // Compress image
       const compressed = await compressImage(photoUrl, 200, 200, 0.7);
       onPhotoUploaded(compressed);
-      setPreview(null);
     } catch (error) {
       console.error("Error uploading photo:", error);
       alert("Failed to upload photo. Please try again.");
@@ -96,92 +89,58 @@ export function PhotoUpload({ currentPhotoUrl, onPhotoUploaded, patientName }: P
     }
   };
 
-  // Display current photo or preview
-  const displayUrl = preview || currentPhotoUrl;
-
   return (
-    <div className="relative">
-      {/* Current/Preview Photo */}
-      {displayUrl ? (
-        <div className="relative">
+    <div className="flex items-center gap-4">
+      {/* Photo Circle */}
+      <div className="relative">
+        {currentPhotoUrl ? (
           <img
-            src={displayUrl}
+            src={currentPhotoUrl}
             alt={`${patientName}'s photo`}
-            className="h-32 w-32 rounded-full object-cover border-4 border-white shadow-lg"
+            className="h-20 w-20 rounded-full object-cover border-2 border-gray-200"
           />
-          {isUploading && (
-            <div className="absolute inset-0 bg-black/50 rounded-full flex items-center justify-center">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
-            </div>
-          )}
-          {/* Camera Modal */}
-          {showCamera && (
-            <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
-              <Card className="p-4 max-w-md w-full">
-                <h3 className="text-lg font-medium mb-4">Take Photo</h3>
-                <video
-                  ref={videoRef}
-                  autoPlay
-                  playsInline
-                  className="w-full rounded-lg bg-gray-100"
-                />
-                <canvas ref={canvasRef} className="hidden" />
-                <div className="flex gap-2 mt-4">
-                  <Button variant="primary" onClick={capturePhoto}>
-                    Capture
-                  </Button>
-                  <Button variant="secondary" onClick={stopCamera}>
-                    Cancel
-                  </Button>
-                </div>
-              </Card>
-            </div>
-          )}
-        </div>
-      ) : (
-        <div className="h-32 w-32 rounded-full bg-blue-100 flex items-center justify-center border-4 border-white shadow-lg">
-          <span className="text-blue-600 font-medium text-3xl">
-            {patientName.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase()}
-          </span>
-      </div>
-      )}
-
-      {/* Action Buttons */}
-      <div className="mt-4 flex flex-col gap-2">
-        {!displayUrl ? (
-          <>
-            <Button
-              variant="primary"
-              size="sm"
-              onClick={() => fileInputRef.current?.click()}
-            >
-              📷 Upload Photo
-            </Button>
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={startCamera}
-            >
-              📸 Take Photo
-            </Button>
-          </>
         ) : (
-          <>
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => fileInputRef.current?.click()}
-            >
-              🔄 Change Photo
-            </Button>
-            <Button
-              variant="danger"
-              size="sm"
-              onClick={handleRemovePhoto}
-            >
-              🗑️ Remove
-            </Button>
-          </>
+          <div className="h-20 w-20 rounded-full bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center border-2 border-gray-200">
+            <svg className="w-10 h-10 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+          </div>
+        )}
+        
+        {isUploading && (
+          <div className="absolute inset-0 bg-black/50 rounded-full flex items-center justify-center">
+            <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-white"></div>
+          </div>
+        )}
+      </div>
+
+      {/* Compact Action Buttons */}
+      <div className="flex gap-2">
+        <Button
+          variant="secondary"
+          size="sm"
+          onClick={() => fileInputRef.current?.click()}
+          disabled={isUploading}
+        >
+          📷 Upload
+        </Button>
+        <Button
+          variant="secondary"
+          size="sm"
+          onClick={startCamera}
+          disabled={isUploading}
+        >
+          📸 Camera
+        </Button>
+        {currentPhotoUrl && (
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={handleRemovePhoto}
+            disabled={isUploading}
+          >
+            🗑️
+          </Button>
         )}
       </div>
 
@@ -193,6 +152,30 @@ export function PhotoUpload({ currentPhotoUrl, onPhotoUploaded, patientName }: P
         onChange={handleFileSelect}
         className="hidden"
       />
+
+      {/* Camera Modal */}
+      {showCamera && (
+        <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+          <Card className="p-4 max-w-md w-full">
+            <h3 className="text-lg font-medium mb-4">Take Photo</h3>
+            <video
+              ref={videoRef}
+              autoPlay
+              playsInline
+              className="w-full rounded-lg bg-gray-100"
+            />
+            <canvas ref={canvasRef} className="hidden" />
+            <div className="flex gap-2 mt-4">
+              <Button variant="primary" onClick={capturePhoto}>
+                📸 Capture
+              </Button>
+              <Button variant="secondary" onClick={stopCamera}>
+                Cancel
+              </Button>
+            </div>
+          </Card>
+        </div>
+      )}
     </div>
   );
 }
