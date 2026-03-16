@@ -1,0 +1,967 @@
+{
+  "patients": [],
+  "visits": [],
+  "investigations": [],
+  "voiceNotes": [],
+  "patientTags": [],
+  "feeExemptions": [],
+  "prescriptionHistory": [],
+  "feeHistory": [],
+  "cases": [],
+  "symptoms": [],
+  "diagnoses": [],
+  "appointments": [],
+  "queue": [],
+  "pharmacy": [],
+  "staffActions": [],
+  "slots": [],
+  "queueConfigs": [],
+  "queueItems": [],
+  "fees": [],
+  "receipts": [],
+  "refunds": [],
+  "materiaMedica": [],
+  "materiaMedicaBooks": [],
+  "materiaMedicaBookPages": [],
+  "materiaMedicaSearchIndex": [],
+  "materiaMedicaBookmarks": [],
+  "materiaMedicaReadingHistory": [],
+  "materiaMedicaAISearchCache": [],
+  "materiaMedicaBookEmbeddings": [],
+  "repertory": [],
+  "doctorNotes": [],
+  "users": [
+    {
+      "id": "user-doctor",
+      "username": "doctor",
+      "identifierType": "username",
+      "identifier": "doctor",
+      "password": "doctor123",
+      "roleId": "role-doctor",
+      "isActive": true,
+      "isDoctor": true,
+      "name": "Dr. Homeopathic",
+      "createdAt": "2026-03-06T09:05:42.204Z",
+      "updatedAt": "2026-03-06T09:05:42.204Z"
+    }
+  ],
+  "roles": [
+    {
+      "id": "role-doctor",
+      "name": "Doctor",
+      "description": "Full control over everything",
+      "isSystem": true,
+      "permissions": {
+        "view_case": true,
+        "edit_case": true,
+        "create_prescription": true,
+        "edit_prescription": true,
+        "delete_prescription": true,
+        "book_appointment": true,
+        "cancel_appointment": true,
+        "reschedule": true,
+        "generate_token": true,
+        "view_fees": true,
+        "edit_fees": true,
+        "refund": true,
+        "override_fees": true,
+        "view_prescriptions": true,
+        "edit_labels": true,
+        "mark_prepared": true,
+        "stop_preparation": true,
+        "settings": true,
+        "backup": true,
+        "restore": true,
+        "licensing": true
+      },
+      "createdAt": "2026-03-06T09:05:42.100Z",
+      "updatedAt": "2026-03-06T09:05:42.100Z"
+    },
+    {
+      "id": "role-frontdesk",
+      "name": "Frontdesk",
+      "description": "Appointments, fees, patient info",
+      "isSystem": true,
+      "permissions": {
+        "view_case": true,
+        "edit_case": false,
+        "create_prescription": false,
+        "edit_prescription": false,
+        "delete_prescription": false,
+        "book_appointment": true,
+        "cancel_appointment": true,
+        "reschedule": true,
+        "generate_token": true,
+        "view_fees": true,
+        "edit_fees": false,
+        "refund": false,
+        "override_fees": false,
+        "view_prescriptions": false,
+        "edit_labels": false,
+        "mark_prepared": false,
+        "stop_preparation": false,
+        "settings": false,
+        "backup": false,
+        "restore": false,
+        "licensing": false
+      },
+      "createdAt": "2026-03-06T09:05:42.103Z",
+      "updatedAt": "2026-03-06T09:05:42.103Z"
+    },
+    {
+      "id": "role-pharmacy",
+      "name": "Pharmacy",
+      "description": "Only prescriptions and labels",
+      "isSystem": true,
+      "permissions": {
+        "view_case": false,
+        "edit_case": false,
+        "create_prescription": false,
+        "edit_prescription": false,
+        "delete_prescription": false,
+        "book_appointment": false,
+        "cancel_appointment": false,
+        "reschedule": false,
+        "generate_token": false,
+        "view_fees": false,
+        "edit_fees": false,
+        "refund": false,
+        "override_fees": false,
+        "view_prescriptions": true,
+        "edit_labels": true,
+        "mark_prepared": true,
+        "stop_preparation": true,
+        "settings": false,
+        "backup": false,
+        "restore": false,
+        "licensing": false
+      },
+      "createdAt": "2026-03-06T09:05:42.105Z",
+      "updatedAt": "2026-03-06T09:05:42.105Z"
+    },
+    {
+      "id": "role-assistant",
+      "name": "Assistant",
+      "description": "Case entry, voice notes, uploads",
+      "isSystem": true,
+      "permissions": {
+        "view_case": true,
+        "edit_case": true,
+        "create_prescription": false,
+        "edit_prescription": false,
+        "delete_prescription": false,
+        "book_appointment": false,
+        "cancel_appointment": false,
+        "reschedule": false,
+        "generate_token": false,
+        "view_fees": false,
+        "edit_fees": false,
+        "refund": false,
+        "override_fees": false,
+        "view_prescriptions": false,
+        "edit_labels": false,
+        "mark_prepared": false,
+        "stop_preparation": false,
+        "settings": false,
+        "backup": false,
+        "restore": false,
+        "licensing": false
+      },
+      "createdAt": "2026-03-06T09:05:42.108Z",
+      "updatedAt": "2026-03-06T09:05:42.108Z"
+    }
+  ],
+  "permissions": [
+    {
+      "id": "p1",
+      "category": "clinical",
+      "name": "View Case",
+      "key": "view_case",
+      "description": "View patient case details",
+      "enabled": true,
+      "createdAt": "2026-03-06T09:05:42.112Z",
+      "updatedAt": "2026-03-06T09:05:42.112Z"
+    },
+    {
+      "id": "p2",
+      "category": "clinical",
+      "name": "Edit Case",
+      "key": "edit_case",
+      "description": "Edit patient case details",
+      "enabled": true,
+      "createdAt": "2026-03-06T09:05:42.114Z",
+      "updatedAt": "2026-03-06T09:05:42.114Z"
+    },
+    {
+      "id": "p3",
+      "category": "clinical",
+      "name": "Create Prescription",
+      "key": "create_prescription",
+      "description": "Create new prescription",
+      "enabled": true,
+      "createdAt": "2026-03-06T09:05:42.117Z",
+      "updatedAt": "2026-03-06T09:05:42.117Z"
+    },
+    {
+      "id": "p4",
+      "category": "clinical",
+      "name": "Edit Prescription",
+      "key": "edit_prescription",
+      "description": "Edit existing prescription",
+      "enabled": true,
+      "createdAt": "2026-03-06T09:05:42.120Z",
+      "updatedAt": "2026-03-06T09:05:42.120Z"
+    },
+    {
+      "id": "p5",
+      "category": "clinical",
+      "name": "Delete Prescription",
+      "key": "delete_prescription",
+      "description": "Delete prescription",
+      "enabled": true,
+      "createdAt": "2026-03-06T09:05:42.122Z",
+      "updatedAt": "2026-03-06T09:05:42.122Z"
+    },
+    {
+      "id": "p6",
+      "category": "operational",
+      "name": "Book Appointment",
+      "key": "book_appointment",
+      "description": "Book new appointment",
+      "enabled": true,
+      "createdAt": "2026-03-06T09:05:42.127Z",
+      "updatedAt": "2026-03-06T09:05:42.127Z"
+    },
+    {
+      "id": "p7",
+      "category": "operational",
+      "name": "Cancel Appointment",
+      "key": "cancel_appointment",
+      "description": "Cancel appointment",
+      "enabled": true,
+      "createdAt": "2026-03-06T09:05:42.131Z",
+      "updatedAt": "2026-03-06T09:05:42.131Z"
+    },
+    {
+      "id": "p8",
+      "category": "operational",
+      "name": "Reschedule",
+      "key": "reschedule",
+      "description": "Reschedule appointment",
+      "enabled": true,
+      "createdAt": "2026-03-06T09:05:42.134Z",
+      "updatedAt": "2026-03-06T09:05:42.134Z"
+    },
+    {
+      "id": "p9",
+      "category": "operational",
+      "name": "Generate Token",
+      "key": "generate_token",
+      "description": "Generate queue token",
+      "enabled": true,
+      "createdAt": "2026-03-06T09:05:42.137Z",
+      "updatedAt": "2026-03-06T09:05:42.137Z"
+    },
+    {
+      "id": "p10",
+      "category": "financial",
+      "name": "View Fees",
+      "key": "view_fees",
+      "description": "View fee structure",
+      "enabled": true,
+      "createdAt": "2026-03-06T09:05:42.146Z",
+      "updatedAt": "2026-03-06T09:05:42.146Z"
+    },
+    {
+      "id": "p11",
+      "category": "financial",
+      "name": "Edit Fees",
+      "key": "edit_fees",
+      "description": "Edit fee structure",
+      "enabled": true,
+      "createdAt": "2026-03-06T09:05:42.156Z",
+      "updatedAt": "2026-03-06T09:05:42.156Z"
+    },
+    {
+      "id": "p12",
+      "category": "financial",
+      "name": "Refund",
+      "key": "refund",
+      "description": "Process refunds",
+      "enabled": true,
+      "createdAt": "2026-03-06T09:05:42.166Z",
+      "updatedAt": "2026-03-06T09:05:42.166Z"
+    },
+    {
+      "id": "p13",
+      "category": "financial",
+      "name": "Override Fee Rules",
+      "key": "override_fees",
+      "description": "Override fee rules",
+      "enabled": true,
+      "createdAt": "2026-03-06T09:05:42.171Z",
+      "updatedAt": "2026-03-06T09:05:42.171Z"
+    },
+    {
+      "id": "p14",
+      "category": "pharmacy",
+      "name": "View Prescriptions",
+      "key": "view_prescriptions",
+      "description": "View prescriptions",
+      "enabled": true,
+      "createdAt": "2026-03-06T09:05:42.174Z",
+      "updatedAt": "2026-03-06T09:05:42.174Z"
+    },
+    {
+      "id": "p15",
+      "category": "pharmacy",
+      "name": "Edit Labels",
+      "key": "edit_labels",
+      "description": "Edit prescription labels",
+      "enabled": true,
+      "createdAt": "2026-03-06T09:05:42.180Z",
+      "updatedAt": "2026-03-06T09:05:42.180Z"
+    },
+    {
+      "id": "p16",
+      "category": "pharmacy",
+      "name": "Mark Prepared",
+      "key": "mark_prepared",
+      "description": "Mark medicine as prepared",
+      "enabled": true,
+      "createdAt": "2026-03-06T09:05:42.184Z",
+      "updatedAt": "2026-03-06T09:05:42.184Z"
+    },
+    {
+      "id": "p17",
+      "category": "pharmacy",
+      "name": "Stop Preparation",
+      "key": "stop_preparation",
+      "description": "Stop medicine preparation",
+      "enabled": true,
+      "createdAt": "2026-03-06T09:05:42.187Z",
+      "updatedAt": "2026-03-06T09:05:42.187Z"
+    },
+    {
+      "id": "p18",
+      "category": "system",
+      "name": "Settings",
+      "key": "settings",
+      "description": "Access system settings",
+      "enabled": true,
+      "createdAt": "2026-03-06T09:05:42.189Z",
+      "updatedAt": "2026-03-06T09:05:42.189Z"
+    },
+    {
+      "id": "p19",
+      "category": "system",
+      "name": "Backup",
+      "key": "backup",
+      "description": "Create backups",
+      "enabled": true,
+      "createdAt": "2026-03-06T09:05:42.194Z",
+      "updatedAt": "2026-03-06T09:05:42.194Z"
+    },
+    {
+      "id": "p20",
+      "category": "system",
+      "name": "Restore",
+      "key": "restore",
+      "description": "Restore from backup",
+      "enabled": true,
+      "createdAt": "2026-03-06T09:05:42.199Z",
+      "updatedAt": "2026-03-06T09:05:42.199Z"
+    },
+    {
+      "id": "p21",
+      "category": "system",
+      "name": "Licensing",
+      "key": "licensing",
+      "description": "Manage licensing",
+      "enabled": true,
+      "createdAt": "2026-03-06T09:05:42.202Z",
+      "updatedAt": "2026-03-06T09:05:42.202Z"
+    }
+  ],
+  "sessions": [],
+  "activityLogs": [],
+  "staffMessages": [],
+  "auditLog": [],
+  "roleTemplates": [
+    {
+      "name": "Busy Day Mode",
+      "description": "Maximum efficiency settings",
+      "roleIds": [
+        "role-doctor",
+        "role-frontdesk"
+      ],
+      "id": "1772787942209-uratbqxii",
+      "createdAt": "2026-03-06T09:05:42.209Z",
+      "updatedAt": "2026-03-06T09:05:42.209Z"
+    },
+    {
+      "name": "Solo Clinic Mode",
+      "description": "Single person operation",
+      "roleIds": [
+        "role-doctor"
+      ],
+      "id": "1772787942212-020h8ij18",
+      "createdAt": "2026-03-06T09:05:42.212Z",
+      "updatedAt": "2026-03-06T09:05:42.212Z"
+    },
+    {
+      "name": "Training Mode",
+      "description": "Assistant has more access",
+      "roleIds": [
+        "role-doctor",
+        "role-assistant"
+      ],
+      "id": "1772787942215-hlggo97rn",
+      "createdAt": "2026-03-06T09:05:42.215Z",
+      "updatedAt": "2026-03-06T09:05:42.215Z"
+    }
+  ],
+  "settings": [],
+  "smartParsingRules": [
+    {
+      "id": "rule-qty-1",
+      "name": "Drachm",
+      "type": "quantity",
+      "pattern": "\\b(\\d+)\\s*dr\\b",
+      "replacement": "$1 dr",
+      "isRegex": true,
+      "priority": 10,
+      "isActive": true
+    },
+    {
+      "id": "rule-qty-2",
+      "name": "Ounce",
+      "type": "quantity",
+      "pattern": "\\b(\\d+)\\s*oz\\b",
+      "replacement": "$1 oz",
+      "isRegex": true,
+      "priority": 10,
+      "isActive": true
+    },
+    {
+      "id": "rule-qty-3",
+      "name": "Milliliter",
+      "type": "quantity",
+      "pattern": "\\b(\\d+)\\s*ml\\b",
+      "replacement": "$1 ml",
+      "isRegex": true,
+      "priority": 10,
+      "isActive": true
+    },
+    {
+      "id": "rule-form-1",
+      "name": "Pills",
+      "type": "doseForm",
+      "pattern": "\\b(pills?)\\b",
+      "replacement": "pills",
+      "isRegex": true,
+      "priority": 10,
+      "isActive": true
+    },
+    {
+      "id": "rule-form-2",
+      "name": "Tablet",
+      "type": "doseForm",
+      "pattern": "\\b(tablets?|tabs?)\\b",
+      "replacement": "tablets",
+      "isRegex": true,
+      "priority": 10,
+      "isActive": true
+    },
+    {
+      "id": "rule-form-3",
+      "name": "Liquid",
+      "type": "doseForm",
+      "pattern": "\\b(liq|liquid|solution)\\b",
+      "replacement": "liquid",
+      "isRegex": true,
+      "priority": 10,
+      "isActive": true
+    },
+    {
+      "id": "rule-form-4",
+      "name": "Drops",
+      "type": "doseForm",
+      "pattern": "\\b(drops?)\\b",
+      "replacement": "drops",
+      "isRegex": true,
+      "priority": 10,
+      "isActive": true
+    },
+    {
+      "id": "rule-form-5",
+      "name": "Powder",
+      "type": "doseForm",
+      "pattern": "\\b(powders?)\\b",
+      "replacement": "powder",
+      "isRegex": true,
+      "priority": 10,
+      "isActive": true
+    },
+    {
+      "id": "rule-form-6",
+      "name": "Ointment",
+      "type": "doseForm",
+      "pattern": "\\b(ointment|cream|balm)\\b",
+      "replacement": "ointment",
+      "isRegex": true,
+      "priority": 10,
+      "isActive": true
+    },
+    {
+      "id": "rule-pattern-1",
+      "name": "OD",
+      "type": "dosePattern",
+      "pattern": "OD",
+      "replacement": "1-0-0",
+      "isRegex": false,
+      "priority": 10,
+      "isActive": true
+    },
+    {
+      "id": "rule-pattern-2",
+      "name": "BD",
+      "type": "dosePattern",
+      "pattern": "BD",
+      "replacement": "1-1-0",
+      "isRegex": false,
+      "priority": 10,
+      "isActive": true
+    },
+    {
+      "id": "rule-pattern-3",
+      "name": "TDS",
+      "type": "dosePattern",
+      "pattern": "TDS",
+      "replacement": "1-1-1",
+      "isRegex": false,
+      "priority": 10,
+      "isActive": true
+    },
+    {
+      "id": "rule-pattern-4",
+      "name": "QID",
+      "type": "dosePattern",
+      "pattern": "QID",
+      "replacement": "1-1-1-1",
+      "isRegex": false,
+      "priority": 10,
+      "isActive": true
+    },
+    {
+      "id": "rule-pattern-5",
+      "name": "SOS",
+      "type": "dosePattern",
+      "pattern": "SOS",
+      "replacement": "SOS",
+      "isRegex": false,
+      "priority": 10,
+      "isActive": true
+    },
+    {
+      "id": "rule-pattern-6",
+      "name": "HS",
+      "type": "dosePattern",
+      "pattern": "HS",
+      "replacement": "0-0-1",
+      "isRegex": false,
+      "priority": 10,
+      "isActive": true
+    },
+    {
+      "id": "rule-pattern-7",
+      "name": "TID",
+      "type": "dosePattern",
+      "pattern": "TID",
+      "replacement": "1-1-1",
+      "isRegex": false,
+      "priority": 10,
+      "isActive": true
+    },
+    {
+      "id": "rule-pattern-8",
+      "name": "3 times",
+      "type": "dosePattern",
+      "pattern": "3 times",
+      "replacement": "1-1-1",
+      "isRegex": false,
+      "priority": 5,
+      "isActive": true
+    },
+    {
+      "id": "rule-pattern-9",
+      "name": "2 times",
+      "type": "dosePattern",
+      "pattern": "2 times",
+      "replacement": "1-1-0",
+      "isRegex": false,
+      "priority": 5,
+      "isActive": true
+    },
+    {
+      "id": "rule-dur-1",
+      "name": "Days",
+      "type": "duration",
+      "pattern": "(\\d+)\\s*days?",
+      "replacement": "$1 days",
+      "isRegex": true,
+      "priority": 10,
+      "isActive": true
+    },
+    {
+      "id": "rule-dur-2",
+      "name": "Weeks",
+      "type": "duration",
+      "pattern": "(\\d+)\\s*weeks?",
+      "replacement": "$1 weeks",
+      "isRegex": true,
+      "priority": 10,
+      "isActive": true
+    },
+    {
+      "id": "rule-dur-3",
+      "name": "Months",
+      "type": "duration",
+      "pattern": "(\\d+)\\s*months?",
+      "replacement": "$1 months",
+      "isRegex": true,
+      "priority": 10,
+      "isActive": true
+    },
+    {
+      "id": "rule-dur-4",
+      "name": "For X days",
+      "type": "duration",
+      "pattern": "for\\s*(\\d+)\\s*days?",
+      "replacement": "$1 days",
+      "isRegex": true,
+      "priority": 15,
+      "isActive": true
+    }
+  ],
+  "smartParsingTemplates": [],
+  "prescriptions": [],
+  "combinations": [
+    {
+      "id": "combo-1",
+      "name": "Bioplasgen No. 1",
+      "content": "Calcarea fluorica 3x, Ferrum phosphoricum 3x, Kali muriaticum 3x, Kali phosphoricum 3x, Magnesia phosphorica 3x, Natrum muriaticum 3x, Natrum phosphoricum 3x, Natrum sulphuricum 3x, Silicea 3x",
+      "showComposition": true
+    },
+    {
+      "id": "combo-2",
+      "name": "Bioplasgen No. 2",
+      "content": "Calcarea phosphorica 3x, Ferrum phosphoricum 3x, Kali muriaticum 3x, Kali phosphoricum 3x, Magnesia phosphorica 3x, Natrum muriaticum 3x, Natrum sulphuricum 3x",
+      "showComposition": true
+    },
+    {
+      "id": "combo-3",
+      "name": "Bioplasgen No. 3",
+      "content": "Calcarea phosphorica 3x, Ferrum phosphoricum 3x, Kali muriaticum 3x, Natrum muriaticum 3x, Natrum sulphuricum 3x",
+      "showComposition": true
+    },
+    {
+      "id": "combo-4",
+      "name": "Bioplasgen No. 4",
+      "content": "Calcarea fluorica 3x, Calcarea phosphorica 3x, Ferrum phosphoricum 3x, Kali muriaticum 3x, Kali phosphoricum 3x, Magnesia phosphorica 3x, Natrum muriaticum 3x, Natrum sulphuricum 3x, Silicea 3x",
+      "showComposition": true
+    },
+    {
+      "id": "combo-5",
+      "name": "Bioplasgen No. 5",
+      "content": "Calcarea phosphorica 3x, Ferrum phosphoricum 3x, Kali muriaticum 3x, Kali phosphoricum 3x, Magnesia phosphorica 3x, Natrum muriaticum 3x, Natrum sulphuricum 3x, Silicea 3x",
+      "showComposition": true
+    },
+    {
+      "id": "combo-6",
+      "name": "Bioplasgen No. 6",
+      "content": "Calcarea phosphorica 3x, Ferrum phosphoricum 3x, Kali muriaticum 3x, Kali phosphoricum 3x, Magnesia phosphorica 3x, Natrum muriaticum 3x",
+      "showComposition": true
+    },
+    {
+      "id": "combo-7",
+      "name": "Bioplasgen No. 7",
+      "content": "Calcarea phosphorica 3x, Ferrum phosphoricum 3x, Kali muriaticum 3x, Kali phosphoricum 3x, Magnesia phosphorica 3x, Natrum muriaticum 3x, Natrum sulphuricum 3x",
+      "showComposition": true
+    },
+    {
+      "id": "combo-8",
+      "name": "Bioplasgen No. 8",
+      "content": "Calcarea phosphorica 3x, Ferrum phosphoricum 3x, Kali muriaticum 3x, Kali phosphoricum 3x, Magnesia phosphorica 3x, Natrum muriaticum 3x, Natrum sulphuricum 3x, Silicea 3x",
+      "showComposition": true
+    },
+    {
+      "id": "combo-9",
+      "name": "Bioplasgen No. 9",
+      "content": "Calcarea phosphorica 3x, Ferrum phosphoricum 3x, Kali muriaticum 3x, Kali phosphoricum 3x, Magnesia phosphorica 3x, Natrum muriaticum 3x, Natrum sulphuricum 3x",
+      "showComposition": true
+    },
+    {
+      "id": "combo-10",
+      "name": "Bioplasgen No. 10",
+      "content": "Calcarea phosphorica 3x, Ferrum phosphoricum 3x, Kali muriaticum 3x, Kali phosphoricum 3x, Magnesia phosphorica 3x, Natrum muriaticum 3x, Natrum sulphuricum 3x, Silicea 3x",
+      "showComposition": true
+    },
+    {
+      "id": "combo-11",
+      "name": "Bioplasgen No. 11",
+      "content": "Calcarea phosphorica 3x, Ferrum phosphoricum 3x, Kali muriaticum 3x, Kali phosphoricum 3x, Magnesia phosphorica 3x, Natrum muriaticum 3x, Natrum sulphuricum 3x",
+      "showComposition": true
+    },
+    {
+      "id": "combo-12",
+      "name": "Bioplasgen No. 12",
+      "content": "Calcarea phosphorica 3x, Ferrum phosphoricum 3x, Kali muriaticum 3x, Kali phosphoricum 3x, Magnesia phosphorica 3x, Natrum muriaticum 3x, Natrum sulphuricum 3x, Silicea 3x",
+      "showComposition": true
+    },
+    {
+      "id": "combo-13",
+      "name": "Five Phos",
+      "content": "Calcarea phosphorica 3x, Ferrum phosphoricum 3x, Kali phosphoricum 3x, Magnesia phosphorica 3x, Natrum phosphoricum 3x",
+      "showComposition": true
+    },
+    {
+      "id": "combo-14",
+      "name": "Five Phos with Ferrum",
+      "content": "Calcarea phosphorica 3x, Ferrum phosphoricum 3x, Kali phosphoricum 3x, Magnesia phosphorica 3x, Natrum phosphoricum 3x, Ferrum metallicum 3x",
+      "showComposition": true
+    },
+    {
+      "id": "combo-15",
+      "name": "BC-1",
+      "content": "Calcarea phosphorica 3x, Ferrum phosphoricum 3x, Kali muriaticum 3x, Kali phosphoricum 3x, Magnesia phosphorica 3x, Natrum muriaticum 3x, Natrum sulphuricum 3x",
+      "showComposition": true
+    },
+    {
+      "id": "combo-16",
+      "name": "BC-2",
+      "content": "Calcarea phosphorica 3x, Ferrum phosphoricum 3x, Kali muriaticum 3x, Kali phosphoricum 3x, Magnesia phosphorica 3x, Natrum muriaticum 3x",
+      "showComposition": true
+    },
+    {
+      "id": "combo-17",
+      "name": "BC-3",
+      "content": "Calcarea phosphorica 3x, Ferrum phosphoricum 3x, Kali muriaticum 3x, Natrum muriaticum 3x, Natrum sulphuricum 3x",
+      "showComposition": true
+    },
+    {
+      "id": "combo-18",
+      "name": "BC-4",
+      "content": "Calcarea phosphorica 3x, Ferrum phosphoricum 3x, Kali muriaticum 3x, Kali phosphoricum 3x, Magnesia phosphorica 3x, Natrum muriaticum 3x",
+      "showComposition": true
+    },
+    {
+      "id": "combo-19",
+      "name": "BC-5",
+      "content": "Calcarea phosphorica 3x, Ferrum phosphoricum 3x, Kali muriaticum 3x, Kali phosphoricum 3x, Magnesia phosphorica 3x, Natrum muriaticum 3x, Natrum sulphuricum 3x",
+      "showComposition": true
+    },
+    {
+      "id": "combo-20",
+      "name": "BC-6",
+      "content": "Calcarea phosphorica 3x, Ferrum phosphoricum 3x, Kali muriaticum 3x, Kali phosphoricum 3x, Magnesia phosphorica 3x, Natrum muriaticum 3x, Natrum sulphuricum 3x, Silicea 3x",
+      "showComposition": true
+    }
+  ],
+  "medicineUsageMemory": [],
+  "billingQueue": [],
+  "billingReceipts": [],
+  "medicineBills": [],
+  "medicineAmountMemory": [],
+  "doctorVisits": [],
+  "doctorPrescriptions": [],
+  "pharmacyQueue": [],
+  "customers": [
+    {
+      "name": "Test",
+      "email": "test@test.com",
+      "phone": "9926460599",
+      "clinicName": "Test Clinic",
+      "address": "Test Address",
+      "status": "active",
+      "id": "1773041349018-stxoxdt32",
+      "createdAt": "2026-03-09T07:29:09.018Z",
+      "updatedAt": "2026-03-09T07:29:09.018Z"
+    }
+  ],
+  "purchase_plans": [
+    {
+      "name": "Demo 14 Days",
+      "description": "Demo 14 days",
+      "price": 0,
+      "validityDays": 14,
+      "maxPrescriptions": 4,
+      "maxPatients": 2,
+      "modules": [
+        "dashboard",
+        "patients",
+        "appointments",
+        "doctor-panel",
+        "pharmacy",
+        "prescriptions",
+        "billing",
+        "reports",
+        "fee-settings",
+        "slot-settings",
+        "admin",
+        "settings"
+      ],
+      "id": "1773041420973-a7ckqv1re",
+      "createdAt": "2026-03-09T07:30:20.973Z",
+      "updatedAt": "2026-03-09T07:30:20.973Z"
+    }
+  ],
+  "licenses": [],
+  "license_usage": [
+    {
+      "licenseId": "1772788005414-s0h4ewm5n",
+      "prescriptionsUsed": 0,
+      "daysUsed": 0,
+      "id": "1772788005416-tmzr3gbip",
+      "createdAt": "2026-03-06T09:06:45.416Z",
+      "updatedAt": "2026-03-06T09:06:45.416Z"
+    },
+    {
+      "licenseId": "1772788382723-y727vn7f5",
+      "prescriptionsUsed": 0,
+      "daysUsed": 0,
+      "id": "1772788382725-4ifitvwzs",
+      "createdAt": "2026-03-06T09:13:02.725Z",
+      "updatedAt": "2026-03-06T09:13:02.725Z"
+    },
+    {
+      "licenseId": "1772789290732-5onuxhxrw",
+      "prescriptionsUsed": 0,
+      "daysUsed": 0,
+      "id": "1772789290736-580l7w4bx",
+      "createdAt": "2026-03-06T09:28:10.736Z",
+      "updatedAt": "2026-03-06T09:28:10.736Z"
+    },
+    {
+      "licenseId": "1773041349027-fjzf7ivuu",
+      "prescriptionsUsed": 0,
+      "daysUsed": 0,
+      "id": "1773041349030-op0pc568t",
+      "createdAt": "2026-03-09T07:29:09.031Z",
+      "updatedAt": "2026-03-09T07:29:09.031Z"
+    }
+  ],
+  "license_audit_log": [
+    {
+      "licenseId": "1772788005414-s0h4ewm5n",
+      "customerId": "1772788005410-yzafgeq87",
+      "action": "Customer created and license generated",
+      "performedBy": "admin",
+      "id": "1772788005420-4bwt3x198",
+      "createdAt": "2026-03-06T09:06:45.420Z",
+      "updatedAt": "2026-03-06T09:06:45.420Z"
+    },
+    {
+      "licenseId": "1772788382723-y727vn7f5",
+      "customerId": "1772788382721-1fmhefz9h",
+      "action": "Customer created and license generated",
+      "performedBy": "admin",
+      "id": "1772788382727-9alalfjr4",
+      "createdAt": "2026-03-06T09:13:02.727Z",
+      "updatedAt": "2026-03-06T09:13:02.727Z"
+    },
+    {
+      "customerId": "1772788382721-1fmhefz9h",
+      "action": "Customer deleted",
+      "performedBy": "admin",
+      "id": "1772789264819-uqur5el3f",
+      "createdAt": "2026-03-06T09:27:44.819Z",
+      "updatedAt": "2026-03-06T09:27:44.819Z"
+    },
+    {
+      "licenseId": "1772788005414-s0h4ewm5n",
+      "customerId": "1772788005410-yzafgeq87",
+      "action": "License deleted",
+      "performedBy": "admin",
+      "id": "1772789276204-9fml1l1hf",
+      "createdAt": "2026-03-06T09:27:56.204Z",
+      "updatedAt": "2026-03-06T09:27:56.204Z"
+    },
+    {
+      "licenseId": "1772789290732-5onuxhxrw",
+      "customerId": "1772788005410-yzafgeq87",
+      "action": "License generated",
+      "performedBy": "admin",
+      "id": "1772789290741-pm1kx9s91",
+      "createdAt": "2026-03-06T09:28:10.741Z",
+      "updatedAt": "2026-03-06T09:28:10.741Z"
+    },
+    {
+      "licenseId": "1772789290732-5onuxhxrw",
+      "customerId": "1772788005410-yzafgeq87",
+      "action": "License deleted",
+      "performedBy": "admin",
+      "id": "1772871880380-cpmkpsd6l",
+      "createdAt": "2026-03-07T08:24:40.380Z",
+      "updatedAt": "2026-03-07T08:24:40.380Z"
+    },
+    {
+      "customerId": "1772788005410-yzafgeq87",
+      "action": "Customer deleted",
+      "performedBy": "admin",
+      "id": "1772976028853-yeg7powg3",
+      "createdAt": "2026-03-08T13:20:28.853Z",
+      "updatedAt": "2026-03-08T13:20:28.853Z"
+    },
+    {
+      "licenseId": "1773041349027-fjzf7ivuu",
+      "customerId": "1773041349018-stxoxdt32",
+      "action": "Customer created and license generated",
+      "performedBy": "admin",
+      "id": "1773041349034-5hmt9lek8",
+      "createdAt": "2026-03-09T07:29:09.034Z",
+      "updatedAt": "2026-03-09T07:29:09.034Z"
+    },
+    {
+      "licenseId": "1773041349027-fjzf7ivuu",
+      "customerId": "1773041349018-stxoxdt32",
+      "action": "License deleted",
+      "performedBy": "admin",
+      "id": "1773041521495-05x9ztys7",
+      "createdAt": "2026-03-09T07:32:01.495Z",
+      "updatedAt": "2026-03-09T07:32:01.495Z"
+    }
+  ],
+  "feeTypes": [
+    {
+      "name": "New Patient",
+      "amount": 300,
+      "description": "First visit consultation fee",
+      "isActive": true,
+      "displayOrder": 0,
+      "id": "1772787942081-3oi1hfife",
+      "createdAt": "2026-03-06T09:05:42.081Z",
+      "updatedAt": "2026-03-06T09:05:42.081Z"
+    },
+    {
+      "name": "Follow Up",
+      "amount": 150,
+      "description": "Subsequent visit consultation fee",
+      "isActive": true,
+      "displayOrder": 1,
+      "id": "1772787942085-p7nvta7nc",
+      "createdAt": "2026-03-06T09:05:42.085Z",
+      "updatedAt": "2026-03-06T09:05:42.085Z"
+    },
+    {
+      "name": "Free Follow Up",
+      "amount": 0,
+      "description": "Complimentary follow-up visit",
+      "isActive": true,
+      "displayOrder": 2,
+      "id": "1772787942091-oc06vvcsh",
+      "createdAt": "2026-03-06T09:05:42.091Z",
+      "updatedAt": "2026-03-06T09:05:42.091Z"
+    }
+  ]
+}

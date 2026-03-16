@@ -1,0 +1,633 @@
+﻿
+> nextjs-template@0.1.0 test
+> jest src/__tests__/hard-delete-cascade.test.ts --testTimeout=30000
+
+  console.log
+    Server-side environment, skipping localStorage load
+
+      at LocalDatabase.loadFromLocalStorage (src/lib/db/database.ts:53:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+          at Array.forEach (<anonymous>)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+          at Array.forEach (<anonymous>)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+          at Array.forEach (<anonymous>)
+
+  console.log
+    Audit log collection initialized
+
+      at AuditLogger.ensureAuditLogExists (src/lib/audit-logger.ts:37:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+  console.log
+    Server-side environment, skipping localStorage save
+
+      at LocalDatabase.saveToLocalStorage (src/lib/db/database.ts:87:15)
+
+node.exe : PASS 
+src/__tests__/hard-delete-cascade.test.ts
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" 
+"C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified 
+   : (PASS src/__test...cascade.test.ts:S  
+  tring) [], RemoteException
+    + FullyQualifiedErrorId : NativeComman 
+   dError
+ 
+  Hard Delete Cascade Feature
+    Property 1: Cascade deletion atomicity
+      ΓêÜ should delete all related 
+records together or none (19 ms)
+    Property 2: Audit log immutability
+      ΓêÜ should create immutable audit 
+log entries (3 ms)
+    Property 3: Fee cascade deletion 
+completeness
+      ΓêÜ should remove all fee references 
+from all modules (13 ms)
+    Property 4: Prescription cascade 
+deletion completeness
+      ΓêÜ should remove all prescription 
+references from all modules (8 ms)
+    Property 5: Bill cascade deletion 
+completeness
+      ΓêÜ should remove all bill 
+references from all modules (14 ms)
+    Property 6: Report consistency after 
+deletion
+      ΓêÜ should ensure reports accurately 
+reflect only active items (9 ms)
+    Property 7: Error recovery completeness
+      ΓêÜ should fully rollback failed 
+deletions (1 ms)
+    DeleteValidator: Pre-deletion checks
+      ΓêÜ should validate fee deletion (2 
+ms)
+      ΓêÜ should detect non-existent fee 
+(1 ms)
+      ΓêÜ should detect external 
+dependencies (3 ms)
+    AuditLogger: Audit trail
+      ΓêÜ should log all hard delete 
+operations (3 ms)
+      ΓêÜ should retrieve entries by user 
+(15 ms)
+      ΓêÜ should retrieve entries by 
+patient (4 ms)
+      ΓêÜ should generate audit report (5 
+ms)
+      ΓêÜ should export audit log as CSV 
+(3 ms)
+    Performance: Cascade deletion speed
+      ΓêÜ should complete fee deletion 
+within 2 seconds (30 ms)
+      ΓêÜ should complete prescription 
+deletion within 2 seconds (29 ms)
+      ΓêÜ should complete bill deletion 
+within 2 seconds (25 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       18 passed, 18 total
+Snapshots:   0 total
+Time:        1.218 s, estimated 2 s
+Ran all test suites matching 
+src/__tests__/hard-delete-cascade.test.ts.
